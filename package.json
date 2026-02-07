@@ -1,0 +1,51 @@
+{
+	"name": "@author/monorepo",
+	"version": "0.0.0",
+	"private": true,
+	"workspaces": [
+		"packages/**"
+	],
+	"type": "module",
+	"engines": {
+		"node": ">=22.12.0 <23"
+	},
+	"scripts": {
+		"build": "pnpm run --r --if-present build",
+		"docs": "typedoc --logLevel Verbose",
+		"docs-watch": "typedoc --watch",
+		"clean": "rm -rf ./dist/ ./node_modules ./package-lock.json",
+		"test": "vitest --coverage",
+		"test-ci": "vitest run --coverage",
+		"test-ui": "vitest --ui --coverage",
+		"test-html": "vitest run --reporter=html --coverage.clean; vite preview --outDir ./dist/vitest/report",
+		"test-json": "vitest run --reporter=json --coverage.clean",
+		"fmt": "oxfmt",
+		"fmt-ci": "oxfmt --check",
+		"lint": "oxlint --type-aware --type-check",
+		"fix": "oxlint --fix",
+		"inspect": "node-modules-inspector",
+		"app:start": "pnpm --filter @author/app start",
+		"app:build": "pnpm --filter @author/app build",
+		"app:test": "pnpm --filter @author/app test",
+		"app:test-ci": "pnpm --filter @author/app test-ci",
+		"app:fmt": "pnpm --filter @author/app fmt",
+		"app:fmt-check": "pnpm --filter @author/app fmt:check",
+		"app:lint": "pnpm --filter @author/app lint",
+		"app:fix": "pnpm --filter @author/app fix"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:typescript",
+		"@vitest/coverage-v8": "catalog:voidzero",
+		"@vitest/ui": "catalog:voidzero",
+		"node-modules-inspector": "catalog:typescript",
+		"oxfmt": "catalog:voidzero",
+		"oxlint": "catalog:voidzero",
+		"oxlint-tsgolint": "catalog:voidzero",
+		"publint": "catalog:voidzero",
+		"tsdown": "catalog:voidzero",
+		"typedoc": "catalog:typescript",
+		"typescript": "catalog:typescript",
+		"vite": "catalog:voidzero",
+		"vitest": "catalog:voidzero"
+	}
+}
