@@ -44,8 +44,5 @@
 		"typescript": "catalog:typescript",
 		"vite": "catalog:voidzero",
 		"vitest": "catalog:voidzero"
-	},
-	"engines": {
-		"node": ">=22.12.0 <23"
 	}
 }

@@ -1,32 +1,33 @@
 # Frontend Monorepo
 
-PNPM workspace containing an Angular 21 application and supporting TypeScript packages.
+PNPM workspace for an Angular 21 frontend app and shared TypeScript libraries.
 
-## Stack and Tooling
+## Requirements
 
-- Workspace manager: `pnpm`
-- App framework: Angular 21 (`@angular/* ^21.1.x`) in `packages/app`
-- App build/dev: Angular CLI + `@angular/build`
-- Formatting: `oxfmt` (VoidZero)
-- Linting: `oxlint` (VoidZero)
-- Unit testing: `vitest` (root and Angular app via Angular unit-test builder)
+- Node.js `>=22.12.0 <23`
+- `pnpm` (workspace package manager)
+
+## Workspace Packages
+
+- `packages/app`: Angular application.
+- `packages/api-client`: API client helpers.
+- `packages/design-tokens`: design token setup/utilities.
+- `packages/domain-auth`: auth domain utilities.
+- `packages/pkg1`: standalone TypeScript package (`tsdown` build).
 
 ## Repository Layout
 
 ```text
 .
-├── package.json                 # workspace scripts + shared tooling
+├── AGENTS.md
+├── package.json
 ├── pnpm-workspace.yaml
-├── packages/
-│   ├── app/                     # Angular app package
-│   │   ├── angular.json
-│   │   ├── package.json
-│   │   ├── src/
-│   │   └── public/
-│   └── pkg1/                    # TypeScript library package
-├── .oxfmtrc.jsonc
-├── .oxlintrc.jsonc
-└── vitest.config.ts
+└── packages/
+    ├── app/
+    ├── api-client/
+    ├── design-tokens/
+    ├── domain-auth/
+    └── pkg1/
 ```
 
 ## Setup
@@ -35,19 +36,21 @@ PNPM workspace containing an Angular 21 application and supporting TypeScript pa
 pnpm install
 ```
 
-## Root Workspace Commands
+## Root Commands
 
 ```sh
-pnpm build        # build all packages that expose a build script
-pnpm fmt          # format workspace files with oxfmt
-pnpm fmt-ci       # check formatting
-pnpm lint         # run workspace-level oxlint
-pnpm fix          # apply oxlint fixes
+pnpm build
+pnpm fmt
+pnpm fmt-ci
+pnpm lint
+pnpm fix
+pnpm test
+pnpm test-ci
 ```
 
-## Angular App Commands (`packages/app`)
+## App Commands
 
-Run from repository root:
+From repository root:
 
 ```sh
 pnpm app:start
@@ -60,21 +63,20 @@ pnpm app:lint
 pnpm app:fix
 ```
 
-Direct package form:
+Equivalent filtered form:
 
 ```sh
 pnpm --filter @author/app <script>
 ```
 
-## Angular Code Generation
+## Package Workflow
 
-```sh
-pnpm --filter @author/app ng generate component features/auth/login
-pnpm --filter @author/app ng generate service core/api/user
-```
+- Keep app-only UI/components in `packages/app/src/app`.
+- Keep reusable domain logic in dedicated packages.
+- Run package scripts with `pnpm --filter <pkg> <script>`.
 
-## Notes
+## Documentation
 
-- Keep Angular app code inside `packages/app/src/app` (prefer `core`, `shared`, `features` organization).
-- Keep reusable non-app logic in separate `packages/*` libraries.
-- Use an LTS Node.js version (odd-numbered Node releases are not recommended for production).
+- Repo-level contributor guidance: `AGENTS.md`.
+- App-specific details: `packages/app/README.md`.
+- `pkg1` package usage/build notes: `packages/pkg1/README.md`.

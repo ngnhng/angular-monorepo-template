@@ -1,59 +1,60 @@
-# App
+# @author/app
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+Angular 21 application package in the workspace monorepo.
 
-## Development server
+## Run Commands
 
-To start a local development server, run:
+Prefer running from repository root:
 
-```bash
-ng serve
+```sh
+pnpm app:start
+pnpm app:build
+pnpm app:test
+pnpm app:test-ci
+pnpm app:fmt
+pnpm app:fmt-check
+pnpm app:lint
+pnpm app:fix
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+From this package directory, equivalent commands are:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+pnpm start
+pnpm build
+pnpm test
+pnpm test-ci
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Structure
 
-```bash
-ng generate --help
+- App source: `src/`
+- Main Angular code: `src/app/`
+- Public assets: `public/`
+- Angular config: `angular.json`
+- TS configs: `tsconfig.json`, `tsconfig.app.json`, `tsconfig.spec.json`
+
+## App Organization Guidelines
+
+- Keep feature routes and screens under `src/app/features`.
+- Keep singleton services and app-wide concerns under `src/app/core`.
+- Keep reusable app-only UI helpers/components under `src/app/shared`.
+- Use kebab-case for Angular filenames and PascalCase for classes.
+
+## Code Generation
+
+From repository root:
+
+```sh
+pnpm --filter @author/app ng generate component features/example/example-page
+pnpm --filter @author/app ng generate service core/services/example-api
 ```
 
-## Building
+## Validation Before PR
 
-To build the project run:
-
-```bash
-ng build
+```sh
+pnpm app:fmt-check
+pnpm app:lint
+pnpm app:test-ci
+pnpm app:build
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
