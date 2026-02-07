@@ -9,10 +9,14 @@ export const designTokens = {
 	'space-md': '1rem',
 } as const
 
-export function applyDesignTokens(
-	target: Pick<CSSStyleDeclaration, 'setProperty'> = document.documentElement.style,
-): void {
+export function applyDesignTokens(target?: Pick<CSSStyleDeclaration, 'setProperty'>): void {
+	const resolvedTarget =
+		target ?? (typeof document !== 'undefined' ? document.documentElement.style : undefined)
+	if (!resolvedTarget) {
+		return
+	}
+
 	for (const [token, value] of Object.entries(designTokens)) {
-		target.setProperty(`--${token}`, value)
+		resolvedTarget.setProperty(`--${token}`, value)
 	}
 }
